@@ -146,7 +146,7 @@ Detailed contribution guidelines will be added as the project prepares for commu
 
 <div align="center">
 
-**EduLearn – Making Digital Learning More Organized and Accessible.**
+**EduLearn – Making Digital Learning More Organized and Accessible**
 
 Made with ❤️ by Tanishq Agrawal
 
