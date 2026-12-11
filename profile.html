@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Your Profile - EduLearn</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
   <style>
     .profile-container {
       max-width: 900px;
@@ -114,6 +114,9 @@
     </p>
   </footer>
 
+  <script src="js/courses-data.js"></script>
+  <script src="js/api-service.js"></script>
+  <script src="js/script.js"></script>
   <script>
     const nameInput = document.getElementById('name');
     const emailInput = document.getElementById('email');
@@ -122,54 +125,58 @@
     const displayName = document.getElementById('display-name');
     const displayEmail = document.getElementById('display-email');
 
-    // Load profile data
-    window.onload = () => {
-      nameInput.value = localStorage.getItem('studentName') || '';
-      emailInput.value = localStorage.getItem('studentEmail') || '';
-      bioInput.value = localStorage.getItem('studentBio') || '';
-      const pic = localStorage.getItem('studentPic');
-      if (pic) profilePic.src = pic;
+    window.addEventListener('DOMContentLoaded', async () => {
+      const profile = await window.EduLearnAPI.profile.get();
+      nameInput.value = profile.name === 'Student' ? '' : profile.name;
+      emailInput.value = profile.email === 'student@example.com' ? '' : profile.email;
+      bioInput.value = profile.bio || '';
+      if (profile.pic) profilePic.src = profile.pic;
 
-      displayName.textContent = localStorage.getItem('studentName') || 'Student';
-      displayEmail.textContent = localStorage.getItem('studentEmail') || 'student@example.com';
+      displayName.textContent = profile.name || 'Student';
+      displayEmail.textContent = profile.email || 'student@example.com';
+      loadEnrolledCourses(profile.enrolledCourses || []);
+    });
 
-      loadEnrolledCourses();
-    };
-
-    // Save profile data
-    function saveProfile() {
-      localStorage.setItem('studentName', nameInput.value);
-      localStorage.setItem('studentEmail', emailInput.value);
-      localStorage.setItem('studentBio', bioInput.value);
-      displayName.textContent = nameInput.value || 'Student';
-      displayEmail.textContent = emailInput.value || 'student@example.com';
-      alert('Profile saved successfully!');
+    async function saveProfile() {
+      const name = nameInput.value.trim() || 'Student';
+      const email = emailInput.value.trim() || 'student@example.com';
+      const bio = bioInput.value.trim();
+      await window.EduLearnAPI.profile.update({ name, email, bio });
+      displayName.textContent = name;
+      displayEmail.textContent = email;
+      window.showToast('Profile saved successfully!', 'success');
     }
 
-    // Handle profile picture upload
-    document.getElementById('profile-img').addEventListener('change', function() {
+    document.getElementById('profile-img').addEventListener('change', function () {
+      if (!this.files[0]) return;
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = function (e) {
         profilePic.src = e.target.result;
         localStorage.setItem('studentPic', e.target.result);
+        window.showToast('Profile picture updated!', 'success');
       };
       reader.readAsDataURL(this.files[0]);
     });
 
-    // Load enrolled courses dynamically
-    function loadEnrolledCourses() {
-      const enrolled = JSON.parse(localStorage.getItem('enrolledCourses')) || [];
+    function loadEnrolledCourses(enrolled) {
       const courseList = document.getElementById('enrolled-courses');
       courseList.innerHTML = '';
 
       if (enrolled.length === 0) {
-        courseList.innerHTML = '<li>No courses enrolled yet.</li>';
+        courseList.innerHTML = '<li>No courses enrolled yet. Start a lesson to enroll automatically!</li>';
         return;
       }
 
-      enrolled.forEach(course => {
+      const catalog = window.EDULEARN_COURSES || {};
+      enrolled.forEach((courseId) => {
+        const course = catalog[courseId];
+        const title = course ? course.title : courseId;
+        const done = window.EduLearnAPI.progress.getCompletedLessons(courseId).length;
+        const total = course ? course.lessons.length : 0;
+        const percent = total > 0 ? Math.floor((done / total) * 100) : 0;
+
         const li = document.createElement('li');
-        li.innerHTML = `<a href="course-detail.html?course=${course}">${course}</a>`;
+        li.innerHTML = `<a href="course-detail.html?course=${courseId}">${title}</a> — <strong>${percent}%</strong> completed`;
         courseList.appendChild(li);
       });
     }

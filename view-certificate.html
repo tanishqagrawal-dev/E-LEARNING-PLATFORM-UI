@@ -4,82 +4,119 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>View Certificate - EduLearn</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
-    body {
-      background: #f9fafb;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
+    .cert-page-wrap {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1.5rem;
       text-align: center;
     }
-    .cert-container {
-      max-width: 900px;
-      background: #fff;
-      padding: 1.5rem;
-      border-radius: 10px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    .cert-card-preview {
+      background: #f8fafc;
+      color: #0f172a;
+      border: 6px solid #1e3a8a;
+      outline: 2px solid #facc15;
+      outline-offset: -12px;
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      margin: 1.5rem 0;
     }
-    .cert-container img {
-      max-width: 100%;
-      border: 2px solid #ddd;
-      border-radius: 8px;
-    }
-    button {
-      margin-top: 1.5rem;
-      background: #4a90e2;
-      color: white;
-      padding: 0.7rem 1.5rem;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 1rem;
+    .cert-org { letter-spacing: 2px; font-size: 0.85rem; font-weight: 700; color: #1e3a8a; }
+    .cert-heading { font-size: 2rem; margin: 0.5rem 0 1.2rem; color: #1e3a8a; }
+    .cert-student { font-size: 2.1rem; font-weight: 800; color: #0f172a; margin: 0.5rem 0; }
+    .cert-course-title { font-size: 1.5rem; font-weight: 700; color: #2563eb; margin: 0.5rem 0; }
+    .cert-footer-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+      color: #334155;
     }
   </style>
 </head>
-<body style="margin:0; min-height:100vh; background:url('https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTExL3Jhd3BpeGVsX29mZmljZV8zMF9hYnN0cmFjdF9ncmFkaWVudF93aGl0ZV9iYWNrZ3JvdW5kX3ZlY3Rvcl9wcl9kZGY3ZTJiNC0wMjU3LTRjMTUtOWFjNS0xMmQwZTA0N2E4MWYuanBn.jpg') no-repeat center center fixed; background-size:cover; position:relative;">
-  <!-- Dark Overlay -->
-  <div style="position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); z-index:-1;"></div>
-  <div class="cert-container">
+<body>
+  <header class="header">
+    <div class="logo">EduLearn</div>
+    <nav class="nav-links" id="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="certificates.html" class="active">Certificates</a>
+      <a href="verify.html">Verify</a>
+    </nav>
+    <div class="hamburger" id="hamburger">☰</div>
+  </header>
+
+  <section class="cert-page-wrap fade-in">
     <h2>Your Certificate</h2>
-    <p id="cert-info"></p>
-    <img id="cert-preview" alt="Certificate Preview">
-    <button id="download-btn">Download PDF</button>
-  </div>
+    <div class="cert-card-preview" id="cert-preview-card">
+      <div class="cert-org">EDULEARN LEARNING MANAGEMENT SYSTEM</div>
+      <h1 class="cert-heading">CERTIFICATE OF COMPLETION</h1>
+      <p>This is proudly presented to</p>
+      <div class="cert-student" id="cert-student">Student</div>
+      <p>for successfully completing the course</p>
+      <div class="cert-course-title" id="cert-course">Course Name</div>
+      <p id="cert-meta" style="color:#64748b; font-size:0.95rem;"></p>
+      <div class="cert-footer-row">
+        <span id="cert-issuer">Issued by: Tanishq Agrawal</span>
+        <span id="cert-date">Date: --</span>
+        <span id="cert-id">ID: EDU-2027-XXXX</span>
+      </div>
+    </div>
 
+    <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+      <button id="download-btn" class="btn" style="border:none; cursor:pointer;">Download PDF</button>
+      <a href="certificates.html" class="btn">All Certificates</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 EduLearn | Developed by 
+      <a href="https://www.linkedin.com/in/tanishq-agrawal-91a505335" target="_blank">Tanishq Agrawal</a>
+    </p>
+  </footer>
+
+  <script src="js/courses-data.js"></script>
+  <script src="js/certificates.js"></script>
+  <script src="js/script.js"></script>
   <script>
-    const template = 'https://i.ibb.co/TSNZhwS/White-Gold-Elegant-Modern-Certificate-of-Participation-1.jpg';
     const params = new URLSearchParams(window.location.search);
-    const course = params.get('course') || 'Unknown Course';
-    const student = localStorage.getItem('profileName') || 'Student';
-    const date = params.get('date') || new Date().toLocaleDateString();
+    const paramCourse = params.get('course') || 'python';
+    const catalog = window.EDULEARN_COURSES || {};
+    const matchedKey = catalog[paramCourse]
+      ? paramCourse
+      : Object.keys(catalog).find((k) => catalog[k].title === paramCourse);
 
-    document.getElementById('cert-preview').src = template;
-    document.getElementById('cert-info').textContent = `${student} - ${course} (Completed on ${date})`;
+    const record = matchedKey
+      ? window.EduLearnCertificates.ensureCertificateRecord(matchedKey)
+      : {
+          id: 'EDU-2027-CERT',
+          courseKey: paramCourse,
+          course: paramCourse,
+          category: 'Course',
+          duration: '',
+          instructor: 'Tanishq Agrawal',
+          student: localStorage.getItem('studentName') || 'Student',
+          date: new Date().toLocaleDateString()
+        };
+
+    document.getElementById('cert-student').textContent = record.student;
+    document.getElementById('cert-course').textContent = record.course;
+    document.getElementById('cert-meta').textContent = [record.category, record.duration].filter(Boolean).join(' • ');
+    document.getElementById('cert-issuer').textContent = `Issued by: ${record.instructor}`;
+    document.getElementById('cert-date').textContent = `Date: ${record.date}`;
+    document.getElementById('cert-id').textContent = `Certificate ID: ${record.id}`;
 
     document.getElementById('download-btn').addEventListener('click', () => {
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF('l', 'mm', 'a4');
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        doc.addImage(img, 'PNG', 0, 0, 297, 210);
-        doc.setFontSize(24);
-        doc.text(student, 148, 120, { align: 'center' });
-        doc.setFontSize(18);
-        doc.text(`has successfully completed`, 148, 135, { align: 'center' });
-        doc.setFontSize(20);
-        doc.text(course, 148, 150, { align: 'center' });
-        doc.setFontSize(14);
-        doc.text(`Issued by: Tanishq Agrawal`, 148, 165, { align: 'center' });
-        doc.setFontSize(12);
-        doc.text(`Date: ${date}`, 148, 180, { align: 'center' });
-        doc.save(`${course}_Certificate.pdf`);
-      };
-      img.src = template;
+      window.EduLearnCertificates.downloadPDF(record.courseKey || record.course);
+      if (window.showToast) window.showToast(`Certificate PDF downloaded (${record.id})`, 'success');
     });
   </script>
 </body>

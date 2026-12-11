@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - EduLearn</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="header">
@@ -18,20 +18,72 @@
   </header>
 
   <section class="featured fade-in">
-    <h2>Login to EduLearn</h2>
-    <form class="login-form">
-      <input type="email" placeholder="Email" required>
-      <input type="password" placeholder="Password" required>
-      <button class="btn primary" type="submit">Login</button>
+    <h2 id="auth-title">Login to EduLearn</h2>
+    <p id="auth-subtitle">Access your courses, progress, and certificates.</p>
+
+    <form class="login-form" id="auth-form">
+      <input type="text" id="auth-name" placeholder="Full Name" style="display:none;">
+      <input type="email" id="auth-email" placeholder="Email" required>
+      <input type="password" id="auth-password" placeholder="Password (min 6 chars)" minlength="6" required>
+      <button class="btn primary" type="submit" id="auth-submit">Login</button>
     </form>
-    <p>Don't have an account? <a href="#">Register</a></p>
+
+    <p>
+      <span id="toggle-text">Don't have an account?</span>
+      <a href="#" id="toggle-auth-mode" style="color: var(--primary); font-weight: 600;">Register</a>
+    </p>
   </section>
 
   <footer>
-    <p>@ 2025 EduLearn | Developed by 
+    <p>&copy; 2026 EduLearn | Developed by 
       <a href="https://www.linkedin.com/in/tanishq-agrawal-91a505335" target="_blank">Tanishq Agrawal</a>
     </p>
   </footer>
-  <script src="script.js"></script>
+
+  <script src="js/courses-data.js"></script>
+  <script src="js/api-service.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    let isRegister = false;
+    const form = document.getElementById('auth-form');
+    const nameInput = document.getElementById('auth-name');
+    const titleEl = document.getElementById('auth-title');
+    const submitBtn = document.getElementById('auth-submit');
+    const toggleText = document.getElementById('toggle-text');
+    const toggleLink = document.getElementById('toggle-auth-mode');
+
+    toggleLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      isRegister = !isRegister;
+      nameInput.style.display = isRegister ? 'block' : 'none';
+      nameInput.required = isRegister;
+      titleEl.textContent = isRegister ? 'Create your EduLearn Account' : 'Login to EduLearn';
+      submitBtn.textContent = isRegister ? 'Register' : 'Login';
+      toggleText.textContent = isRegister ? 'Already have an account?' : "Don't have an account?";
+      toggleLink.textContent = isRegister ? 'Login' : 'Register';
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const name = nameInput.value.trim();
+
+      try {
+        if (isRegister) {
+          await window.EduLearnAPI.auth.register({ name, email, password });
+          window.showToast('Account created! Redirecting...', 'success');
+        } else {
+          await window.EduLearnAPI.auth.login({ email, password });
+          window.showToast('Welcome back! Redirecting...', 'success');
+        }
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 700);
+      } catch (err) {
+        window.showToast(err.message || 'Authentication failed', 'error');
+      }
+    });
+  </script>
 </body>
 </html>

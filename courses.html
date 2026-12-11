@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Courses - EduLearn</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <!-- Header -->
@@ -28,80 +28,68 @@
     <h2>All Available Courses</h2>
     <p>Browse our complete learning library and start your journey today.</p>
 
-    <div class="course-grid">
-      <!-- Repeat for 10 courses -->
-      <div class="course-card hover-up">
-        <img src="https://jessup.edu/wp-content/uploads/2024/01/Is-Web-Development-Oversaturated.jpg" alt="Web Development">
-        <h3>Web Development</h3>
-        <p>HTML, CSS, JavaScript and real-world projects.</p>
-        <a href="course-detail.html?course=webdev" class="btn small">View Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://pythonlife.in/images/pythonlogo.png" alt="Python">
-        <h3>Python Programming</h3>
-        <p>Learn from basics to automation with projects.</p>
-        <a href="course-detail.html?course=python" class="btn small">View Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://pg-p.ctme.caltech.edu/wp-content/uploads/sites/4/2024/09/Is-Data-Science-Hard.jpg" alt="Data Science">
-        <h3>Data Science</h3>
-        <p>Master analytics, ML, and visualization.</p>
-        <a href="course-detail.html?course=datasci" class="btn small">View Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://img.freepik.com/free-vector/gradient-ui-ux-elements-background_23-2149056159.jpg" alt="UI/UX">
-        <h3>UI/UX Design</h3>
-        <p>Create engaging, user-friendly designs.</p>
-        <a href="course-detail.html?course=uiux" class="btn small">View Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://indiaappdeveloper.com/wp-content/uploads/2023/12/reactjs.png" alt="React">
-        <h3>React.js Development</h3>
-        <p>Build dynamic, modern web applications.</p>
-        <a href="course-detail.html?course=react" class="btn small">View Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://www.repsol.com/content/dam/repsol-corporate/es/energia-e-innovacion/robot-machine-learning.jpg.transform/rp-rendition-sm/image.jpg" alt="Machine Learning">
-        <h3>Machine Learning</h3>
-        <p>Dive into AI with practical examples.</p>
-        <a href="course-detail.html?course=ml" class="btn small">View Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://www.simplilearn.com/ice9/free_resources_article_thumb/java_backenddeveloperskills.jpg" alt="Java Backend">
-        <h3>Java Backend</h3>
-        <p>Work with APIs, Spring Boot, and databases.</p>
-        <a href="course-detail.html?course=java" class="btn small">View Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://www.bitlyft.com/hubfs/Cybersecurity-solutions.jpeg" alt="Cybersecurity">
-        <h3>Cybersecurity</h3>
-        <p>Protect systems & learn ethical hacking.</p>
-        <a href="course-detail.html?course=cyber" class="btn small">View Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://miro.medium.com/v2/resize:fit:750/1*aUT1pcBqSFsq-cNvKK3UHg.jpeg" alt="Android Development">
-        <h3>Android Development</h3>
-        <p>Build mobile apps using Java & Kotlin.</p>
-        <a href="course-detail.html?course=android" class="btn small">View Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://bernardmarr.com/img/The%205%20Biggest%20Cloud%20Computing%20Trends%20In%202021.jpg" alt="Cloud">
-        <h3>Cloud Computing</h3>
-        <p>Get started with AWS, Azure, and GCP.</p>
-        <a href="course-detail.html?course=cloud" class="btn small">View Details</a>
-      </div>
+    <div class="filter-bar" id="category-filters">
+      <button class="filter-btn active" data-category="All">All</button>
+      <button class="filter-btn" data-category="Web">Web</button>
+      <button class="filter-btn" data-category="Programming">Programming</button>
+      <button class="filter-btn" data-category="AI & Data">AI & Data</button>
+      <button class="filter-btn" data-category="Cloud & Security">Cloud & Security</button>
+      <button class="filter-btn" data-category="Design">Design</button>
+      <button class="filter-btn" data-category="Mobile">Mobile</button>
     </div>
+
+    <div class="course-grid" id="courses-grid"></div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <p>@ 2025 EduLearn | Developed by 
+    <p>&copy; 2026 EduLearn | Developed by 
       <a href="https://www.linkedin.com/in/tanishq-agrawal-91a505335" target="_blank">
         Tanishq Agrawal
       </a>
     </p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="js/courses-data.js"></script>
+  <script src="js/api-service.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    (async () => {
+      const grid = document.getElementById('courses-grid');
+      const courses = await window.EduLearnAPI.courses.getAll();
+      let activeCategory = 'All';
+
+      function renderCourses(filterCat) {
+        grid.innerHTML = '';
+        const list = filterCat === 'All' ? courses : courses.filter((c) => c.category === filterCat);
+        list.forEach((course) => {
+          const card = document.createElement('div');
+          card.className = 'course-card hover-up';
+          card.innerHTML = `
+            <img src="${course.image}" alt="${course.title}">
+            <div class="course-meta">
+              <span class="pill">${course.level}</span>
+              <span class="duration-tag">${course.lessons.length} lessons · ${course.duration}</span>
+            </div>
+            <h3>${course.title}</h3>
+            <p>${course.summary}</p>
+            <a href="course-detail.html?course=${course.id}" class="btn small">View Details</a>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      renderCourses(activeCategory);
+
+      document.getElementById('category-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.category;
+        renderCourses(activeCategory);
+      });
+    })();
+  </script>
 </body>
 </html>

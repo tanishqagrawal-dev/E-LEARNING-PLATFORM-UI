@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard - EduLearn</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <!-- Header -->
@@ -28,49 +28,116 @@
     <h2>Welcome, <span id="user-name">Student</span>!</h2>
     <p>Track your progress and continue your learning journey.</p>
 
-    <!-- Enrolled Courses -->
-    <div class="course-grid">
-      <div class="course-card hover-up">
-        <img src="https://pythonlife.in/images/pythonlogo.png" alt="Python">
-        <h3>Python Programming</h3>
-        <p>Progress: <span class="progress-text">0%</span></p>
-        <div class="progress-bar"><div class="progress" style="width:0%"></div></div>
-        <a href="course-detail.html?course=python" class="btn small">Continue</a>
+    <!-- Gamification Bar -->
+    <div class="gamification-bar">
+      <span class="streak-pill" id="streak-pill">🔥 0d Streak</span>
+      <span class="xp-pill" id="xp-pill">⚡ 0 XP</span>
+    </div>
+
+    <!-- Stats Overview -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3 id="stat-enrolled">0</h3>
+        <p>Enrolled Courses</p>
       </div>
-      <div class="course-card hover-up">
-        <img src="https://jessup.edu/wp-content/uploads/2024/01/Is-Web-Development-Oversaturated.jpg" alt="Web Development">
-        <h3>Web Development</h3>
-        <p>Progress: <span class="progress-text">0%</span></p>
-        <div class="progress-bar"><div class="progress" style="width:0%"></div></div>
-        <a href="course-detail.html?course=webdev" class="btn small">Continue</a>
+      <div class="stat-card">
+        <h3 id="stat-lessons">0</h3>
+        <p>Lessons Completed</p>
       </div>
-      <div class="course-card hover-up">
-        <img src="https://pg-p.ctme.caltech.edu/wp-content/uploads/sites/4/2024/09/Is-Data-Science-Hard.jpg" alt="Data Science">
-        <h3>Data Science</h3>
-        <p>Progress: <span class="progress-text">0%</span></p>
-        <div class="progress-bar"><div class="progress" style="width:0%"></div></div>
-        <a href="course-detail.html?course=datasci" class="btn small">Continue</a>
+      <div class="stat-card">
+        <h3 id="stat-avg">0%</h3>
+        <p>Average Progress</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="stat-certs">0</h3>
+        <p>Certificates Earned</p>
       </div>
     </div>
 
+    <!-- Enrolled / Active Courses -->
+    <div class="course-grid" id="dashboard-courses"></div>
+
     <!-- Certificates & Links -->
-    <div style="margin-top:2rem;">
-      <h3>Quick Links</h3>
+    <div style="margin-top:2.5rem; display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+      <a href="courses.html" class="btn">Browse All Courses</a>
       <a href="certificates.html" class="btn">View Certificates</a>
       <a href="profile.html" class="btn">Profile</a>
-      <a href="settings.html" class="btn">Settings</a>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <p>@ 2025 EduLearn | Developed by 
+    <p>&copy; 2026 EduLearn | Developed by 
       <a href="https://www.linkedin.com/in/tanishq-agrawal-91a505335" target="_blank">
         Tanishq Agrawal
       </a>
     </p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="js/courses-data.js"></script>
+  <script src="js/api-service.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    (async () => {
+      const studentName = localStorage.getItem('studentName');
+      if (studentName) {
+        document.getElementById('user-name').textContent = studentName;
+      }
+      if (window.EduLearnGamification) {
+        const g = window.EduLearnGamification.getStats();
+        document.getElementById('streak-pill').textContent = `🔥 ${g.streak}d Streak`;
+        document.getElementById('xp-pill').textContent = `⚡ ${g.xp} XP`;
+      }
+
+      const courses = await window.EduLearnAPI.courses.getAll();
+      const enrolledIds = JSON.parse(localStorage.getItem('enrolledCourses') || '[]');
+      const displayCourses = enrolledIds.length > 0
+        ? courses.filter((c) => enrolledIds.includes(c.id))
+        : courses.slice(0, 3);
+
+      let totalLessonsDone = 0;
+      let totalPercentSum = 0;
+      let certsEarned = 0;
+
+      courses.forEach((course) => {
+        const done = window.EduLearnAPI.progress.getCompletedLessons(course.id);
+        totalLessonsDone += done.length;
+        if (done.length === course.lessons.length && course.lessons.length > 0) {
+          certsEarned += 1;
+        }
+      });
+
+      const grid = document.getElementById('dashboard-courses');
+      displayCourses.forEach((course) => {
+        const done = window.EduLearnAPI.progress.getCompletedLessons(course.id);
+        const total = course.lessons.length;
+        const percent = total > 0 ? Math.min(100, Math.floor((done.length / total) * 100)) : 0;
+        totalPercentSum += percent;
+
+        const card = document.createElement('div');
+        card.className = 'course-card hover-up';
+        card.innerHTML = `
+          <img src="${course.image}" alt="${course.title}">
+          <div class="course-meta">
+            <span class="pill">${course.category}</span>
+            <span class="duration-tag">${done.length}/${total} lessons</span>
+          </div>
+          <h3>${course.title}</h3>
+          <p>Progress: <span class="progress-text">${percent}%</span></p>
+          <div class="progress-bar"><div class="progress" style="width:${percent}%"></div></div>
+          <a href="course-detail.html?course=${course.id}" class="btn small">${percent > 0 ? 'Continue' : 'Start Learning'}</a>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById('stat-enrolled').textContent = enrolledIds.length || displayCourses.length;
+      document.getElementById('stat-lessons').textContent = totalLessonsDone;
+      document.getElementById('stat-avg').textContent = displayCourses.length
+        ? `${Math.round(totalPercentSum / displayCourses.length)}%`
+        : '0%';
+      document.getElementById('stat-certs').textContent = certsEarned;
+    })();
+  </script>
 </body>
 </html>

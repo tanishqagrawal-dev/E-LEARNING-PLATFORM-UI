@@ -2,6 +2,10 @@
 
 **A Student-Centric Digital Learning Platform**
 
+[![WoC 2027](https://img.shields.io/badge/WoC-2027-blue?style=for-the-badge)](https://github.com/tanishqagrawal-dev/E-LEARNING-PLATFORM-UI)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge)](CONTRIBUTING.md)
+
 EduLearn is a front-end-focused e-learning platform designed to provide students with a centralized and interactive learning experience. It brings course browsing, learning progress tracking, video lessons, student profiles, and digital certificates together in one place.
 
 The project focuses on creating a simple, accessible, and engaging learning environment using modern frontend technologies.
@@ -70,6 +74,24 @@ The current implementation is a frontend prototype that demonstrates the core us
 ```text
 E-LEARNING-PLATFORM-UI/
 │
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   └── feature_request.md
+│   └── PULL_REQUEST_TEMPLATE.md
+├── backend/
+│   ├── .env.example
+│   ├── package.json
+│   ├── server.js
+│   └── README.md
+├── css/
+│   └── style.css
+├── js/
+│   ├── courses-data.js
+│   ├── api-service.js
+│   └── script.js
+├── docs/
+│   └── WOC_2027_STARTER_ISSUES.md
 ├── index.html
 ├── login.html
 ├── dashboard.html
@@ -79,8 +101,9 @@ E-LEARNING-PLATFORM-UI/
 ├── settings.html
 ├── certificates.html
 ├── view-certificate.html
-├── script.js
-├── style.css
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── LICENSE
 └── README.md
 ```
 
@@ -128,11 +151,12 @@ These features are planned possibilities and are not represented as currently im
 
 ## 🤝 Contributions
 
-EduLearn can be improved through thoughtful contributions involving usability, frontend functionality, accessibility, testing, and documentation.
+EduLearn is an open-source Learning Management System created and maintained by **Tanishq Agrawal**, welcoming community contributions (including **Elite Coders WoC 2027**).
 
-If you are interested in contributing, please open an issue to discuss your proposed changes before starting substantial work.
-
-Detailed contribution guidelines will be added as the project prepares for community collaboration.
+We welcome contributions involving usability, frontend functionality, accessibility, testing, and documentation:
+1. Read our [Contributing Guidelines](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md).
+2. Look for issues labeled `woc-2027` or `good first issue` in the **Issues** tab.
+3. Comment on an issue to get assigned before opening a Pull Request.
 
 ## 👨‍💻 Author
 

@@ -4,18 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Course Details - EduLearn</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
-    .course-container { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem; }
+    .breadcrumb { margin-bottom: 1rem; font-size: 0.95rem; color: var(--text-muted); text-align: left; }
+    .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .course-container { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 1.5rem; text-align: left; }
     .video-section { flex: 2; min-width: 300px; }
-    .playlist-section { flex: 1; min-width: 250px; background: #f3f4f6; padding: 1rem; border-radius: 8px; }
-    .lesson { padding: 0.5rem; cursor: pointer; border-bottom: 1px solid #ddd; transition: background 0.3s; }
-    .lesson:hover { background: #e5e7eb; }
-    .lesson.completed { color: green; font-weight: bold; }
-    .certificate-btn { display: none; margin-top: 1rem; }
+    .playlist-section { flex: 1; min-width: 260px; background: var(--surface); padding: 1rem; border-radius: 10px; border: 1px solid var(--border); height: fit-content; }
+    .lesson { padding: 0.7rem 0.6rem; cursor: pointer; border-bottom: 1px solid var(--border); transition: background 0.2s; border-radius: 6px; }
+    .lesson:hover { background: var(--surface-alt); }
+    .lesson.completed { color: var(--success); font-weight: 600; }
+    .certificate-btn { display: none; margin-top: 1rem; border: none; cursor: pointer; }
     .certificate-preview { display: none; margin-top: 1rem; text-align: center; }
-    .certificate-preview img { max-width: 100%; border: 2px solid #ccc; border-radius: 6px; }
+    .certificate-preview img { max-width: 100%; border: 2px solid var(--border); border-radius: 6px; }
   </style>
 </head>
 <body>
@@ -36,18 +38,21 @@
   </header>
 
   <!-- Course Content -->
-  <section class="featured fade-in">
+  <section class="featured fade-in" style="max-width: 1200px; margin: 0 auto; width: 100%;">
+    <div class="breadcrumb">
+      <a href="courses.html">← All Courses</a> / <span id="breadcrumb-course">Course</span>
+    </div>
     <h2 id="course-title">Course Title</h2>
     <p id="course-summary">Learn all about this topic through structured lessons.</p>
 
     <div class="course-container">
       <!-- Video Player -->
       <div class="video-section">
-        <iframe id="course-video" width="100%" height="400" src="" frameborder="0" allowfullscreen></iframe>
+        <iframe id="course-video" width="100%" height="420" style="border-radius: 10px;" src="" frameborder="0" allowfullscreen></iframe>
 
         <!-- Progress -->
         <div style="margin-top:1rem;">
-          <p>Progress: <span id="progress-text">0%</span></p>
+          <p>Progress: <strong id="progress-text">0%</strong></p>
           <div class="progress-bar"><div class="progress" id="progress-bar" style="width:0%"></div></div>
           <button id="certificate-btn" class="btn certificate-btn">Download Certificate</button>
           <div class="certificate-preview" id="certificate-preview">
@@ -55,11 +60,17 @@
             <img id="certificate-img" alt="Certificate Preview" />
           </div>
         </div>
+
+        <!-- Lesson Notes -->
+        <div class="notes-box">
+          <label for="lesson-notes"><strong>Personal Notes for Current Lesson:</strong></label>
+          <textarea id="lesson-notes" rows="4" placeholder="Write key takeaways for this lesson (auto-saved)..."></textarea>
+        </div>
       </div>
 
       <!-- Playlist -->
       <div class="playlist-section">
-        <h3>Lesson Playlist</h3>
+        <h3 style="margin-bottom: 0.75rem;">Lesson Playlist</h3>
         <div id="lesson-list"></div>
       </div>
     </div>
@@ -67,194 +78,100 @@
 
   <!-- Footer -->
   <footer>
-    <p>@ 2025 EduLearn | Developed by 
+    <p>&copy; 2026 EduLearn | Developed by 
       <a href="https://www.linkedin.com/in/tanishq-agrawal-91a505335" target="_blank">
         Tanishq Agrawal
       </a>
     </p>
   </footer>
 
+  <script src="js/courses-data.js"></script>
+  <script src="js/api-service.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/certificates.js"></script>
+  <script src="js/script.js"></script>
   <script>
-    const allCourses = {
-      python: {
-        title: "Python Programming",
-        summary: "Master Python from basics to automation and projects.",
-        lessons: [
-          { title: "Introduction to Python", video: "https://www.youtube.com/embed/kqtD5dpn9C8", duration: "5:20" },
-          { title: "Data Types & Variables", video: "https://www.youtube.com/embed/_uQrJ0TkZlc", duration: "8:12" },
-          { title: "Loops and Functions", video: "https://www.youtube.com/embed/apACNr7DC_s", duration: "7:30" },
-          { title: "Modules and Packages", video: "https://www.youtube.com/embed/1Lfv5tUGsn8", duration: "6:15" },
-          { title: "Project: Calculator", video: "https://www.youtube.com/embed/3Kq1MIfTWCE", duration: "9:50" }
-        ]
-      },
-      webdev: {
-        title: "Web Development",
-        summary: "Learn HTML, CSS, JavaScript, and build real websites.",
-        lessons: [
-          { title: "HTML Basics", video: "https://www.youtube.com/embed/pQN-pnXPaVg", duration: "6:30" },
-          { title: "CSS Styling", video: "https://www.youtube.com/embed/1Rs2ND1ryYc", duration: "7:40" },
-          { title: "JavaScript Fundamentals", video: "https://www.youtube.com/embed/W6NZfCO5SIk", duration: "8:10" },
-          { title: "DOM Manipulation", video: "https://www.youtube.com/embed/0ik6X4DJKCc", duration: "9:00" }
-        ]
-      },
-      datasci: {
-        title: "Data Science",
-        summary: "Learn analytics, visualization, and machine learning.",
-        lessons: [
-          { title: "Intro to Data Science", video: "https://www.youtube.com/embed/ua-CiDNNj30", duration: "5:45" },
-          { title: "Data Cleaning", video: "https://www.youtube.com/embed/5jYcB2pZg_I", duration: "6:20" },
-          { title: "Pandas Basics", video: "https://www.youtube.com/embed/vmEHCJofslg", duration: "7:55" },
-          { title: "Machine Learning Intro", video: "https://www.youtube.com/embed/GwIo3gDZCVQ", duration: "8:00" }
-        ]
-      },
-      uiux: {
-        title: "UI/UX Design",
-        summary: "Create stunning designs and user-friendly experiences.",
-        lessons: [
-          { title: "Design Basics", video: "https://www.youtube.com/embed/DGIXT7ce3vQ", duration: "4:50" },
-          { title: "Wireframing", video: "https://www.youtube.com/embed/1p1VgGJxSXY", duration: "5:30" },
-          { title: "Prototyping", video: "https://www.youtube.com/embed/QC6_QUN0-Yg", duration: "6:00" }
-        ]
-      },
-      react: {
-        title: "React.js Development",
-        summary: "Learn React and build dynamic web apps.",
-        lessons: [
-          { title: "React Basics", video: "https://www.youtube.com/embed/w7ejDZ8SWv8", duration: "5:10" },
-          { title: "State and Props", video: "https://www.youtube.com/embed/35lXWvCuM8o", duration: "6:30" },
-          { title: "React Hooks", video: "https://www.youtube.com/embed/f687hBjwFcM", duration: "7:15" }
-        ]
-      },
-      ml: {
-        title: "Machine Learning",
-        summary: "Understand AI and ML with hands-on projects.",
-        lessons: [
-          { title: "ML Overview", video: "https://www.youtube.com/embed/GwIo3gDZCVQ", duration: "5:20" },
-          { title: "Regression Models", video: "https://www.youtube.com/embed/kHwlB_j7Hkc", duration: "6:40" },
-          { title: "Classification Basics", video: "https://www.youtube.com/embed/OGxgnH8y2NM", duration: "7:00" }
-        ]
-      },
-      java: {
-        title: "Java Backend",
-        summary: "APIs, Spring Boot, and database-driven apps.",
-        lessons: [
-          { title: "Java Basics", video: "https://www.youtube.com/embed/grEKMHGYyns", duration: "6:10" },
-          { title: "OOP in Java", video: "https://www.youtube.com/embed/8cm1x4bC610", duration: "7:45" },
-          { title: "Spring Boot Intro", video: "https://www.youtube.com/embed/35EQXmHKZYs", duration: "8:25" }
-        ]
-      },
-      cyber: {
-        title: "Cybersecurity",
-        summary: "Learn ethical hacking and security tools.",
-        lessons: [
-          { title: "Intro to Cybersecurity", video: "https://www.youtube.com/embed/inWWhr5tnEA", duration: "5:35" },
-          { title: "Network Security", video: "https://www.youtube.com/embed/XJz0pTf-6QE", duration: "6:15" },
-          { title: "Ethical Hacking", video: "https://www.youtube.com/embed/3Kq1MIfTWCE", duration: "7:50" }
-        ]
-      },
-      android: {
-        title: "Android Development",
-        summary: "Kotlin, Java & app development.",
-        lessons: [
-          { title: "Intro to Android", video: "https://www.youtube.com/embed/fis26HvvDII", duration: "5:25" },
-          { title: "Kotlin Basics", video: "https://www.youtube.com/embed/3P9b3mP2U84", duration: "6:20" },
-          { title: "UI Building", video: "https://www.youtube.com/embed/H_oGi8uuDpA", duration: "7:10" }
-        ]
-      },
-      cloud: {
-        title: "Cloud Computing",
-        summary: "Learn AWS, Azure & GCP essentials.",
-        lessons: [
-          { title: "Cloud Basics", video: "https://www.youtube.com/embed/JIbIYCM48to", duration: "5:40" },
-          { title: "AWS Overview", video: "https://www.youtube.com/embed/ulprqHHWlng", duration: "6:30" },
-          { title: "Deploying Apps", video: "https://www.youtube.com/embed/xT13U4TRR1g", duration: "8:00" }
-        ]
+    (async () => {
+      const params = new URLSearchParams(window.location.search);
+      const rawKey = params.get('course') || 'python';
+      const course = await window.EduLearnAPI.courses.getById(rawKey);
+      const courseKey = course.id;
+
+      const videoPlayer = document.getElementById('course-video');
+      const lessonList = document.getElementById('lesson-list');
+      const previewImg = document.getElementById('certificate-img');
+      const previewBox = document.getElementById('certificate-preview');
+      const notesBox = document.getElementById('lesson-notes');
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+      const certBtn = document.getElementById('certificate-btn');
+
+      let completed = window.EduLearnAPI.progress.getCompletedLessons(courseKey);
+      let lastLesson = parseInt(localStorage.getItem(`${courseKey}-last`) || '0', 10);
+      if (Number.isNaN(lastLesson) || lastLesson >= course.lessons.length) lastLesson = 0;
+
+      document.getElementById('course-title').textContent = course.title;
+      document.getElementById('breadcrumb-course').textContent = course.title;
+      document.getElementById('course-summary').textContent = course.summary;
+
+      function loadNotes(idx) {
+        notesBox.value = localStorage.getItem(`${courseKey}-lesson-${idx}-notes`) || '';
       }
-    };
 
-    const params = new URLSearchParams(window.location.search);
-    const courseKey = params.get('course') || 'python';
-    const course = allCourses[courseKey];
-    const videoPlayer = document.getElementById('course-video');
-    const lessonList = document.getElementById('lesson-list');
-    const previewImg = document.getElementById('certificate-img');
-    const previewBox = document.getElementById('certificate-preview');
-    let completed = JSON.parse(localStorage.getItem(`${courseKey}-completed`)) || [];
-    let lastLesson = localStorage.getItem(`${courseKey}-last`) || 0;
+      notesBox.addEventListener('input', () => {
+        localStorage.setItem(`${courseKey}-lesson-${lastLesson}-notes`, notesBox.value);
+      });
 
-    document.getElementById('course-title').textContent = course.title;
-    document.getElementById('course-summary').textContent = course.summary;
-
-    // Lesson rendering
-    course.lessons.forEach((lesson, idx) => {
-      const div = document.createElement('div');
-      div.className = 'lesson' + (completed.includes(idx) ? ' completed' : '');
-      div.innerHTML = `${lesson.title} <small>(${lesson.duration})</small>`;
-      div.addEventListener('click', () => {
-        videoPlayer.src = lesson.video;
+      function setActiveLesson(idx) {
         lastLesson = idx;
         localStorage.setItem(`${courseKey}-last`, idx);
-        if (!completed.includes(idx)) {
-          completed.push(idx);
-          localStorage.setItem(`${courseKey}-completed`, JSON.stringify(completed));
-        }
-        div.classList.add('completed');
-        updateProgress();
-      });
-      lessonList.appendChild(div);
-    });
-
-    videoPlayer.src = course.lessons[lastLesson]?.video || course.lessons[0].video;
-
-    const progressText = document.getElementById('progress-text');
-    const progressBar = document.getElementById('progress-bar');
-    const certBtn = document.getElementById('certificate-btn');
-
-    function updateProgress() {
-      const percent = Math.floor((completed.length / course.lessons.length) * 100);
-      progressText.textContent = `${percent}%`;
-      progressBar.style.width = `${percent}%`;
-      if (percent === 100) {
-        certBtn.style.display = 'inline-block';
-        previewBox.style.display = 'block';
-        previewImg.src = 'https://i.ibb.co/TSNZhwS/White-Gold-Elegant-Modern-Certificate-of-Participation-1.jpg';
+        videoPlayer.src = course.lessons[idx].video;
+        document.querySelectorAll('.lesson').forEach((el, i) => {
+          el.classList.toggle('active-lesson', i === idx);
+        });
+        loadNotes(idx);
       }
-    }
 
-    certBtn.addEventListener('click', () => {
-      const studentName = localStorage.getItem('profileName') || 'Student';
-      const courseName = course.title;
-      const date = new Date().toLocaleDateString();
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF('l', 'mm', 'a4');
+      function updateProgress() {
+        const percent = Math.floor((completed.length / course.lessons.length) * 100);
+        progressText.textContent = `${percent}%`;
+        progressBar.style.width = `${percent}%`;
+        if (percent === 100) {
+          const certRecord = window.EduLearnCertificates.ensureCertificateRecord(courseKey);
+          certBtn.style.display = 'inline-block';
+          previewBox.style.display = 'block';
+          previewImg.style.display = 'none';
+          previewBox.querySelector('h3').textContent = `Certificate Unlocked! ID: ${certRecord.id}`;
+        }
+      }
 
-      const imgUrl = previewImg.src;
+      course.lessons.forEach((lesson, idx) => {
+        const div = document.createElement('div');
+        div.className = 'lesson' + (completed.includes(idx) ? ' completed' : '');
+        div.innerHTML = `${idx + 1}. ${lesson.title} <small>(${lesson.duration})</small>`;
+        div.addEventListener('click', async () => {
+          const alreadyDone = completed.includes(idx);
+          setActiveLesson(idx);
+          completed = await window.EduLearnAPI.progress.markLessonComplete(courseKey, idx);
+          div.classList.add('completed');
+          if (!alreadyDone && window.EduLearnGamification) {
+            const g = window.EduLearnGamification.recordActivity(25);
+            window.showToast(`+25 XP! Total: ${g.xp} XP`, 'success');
+          }
+          updateProgress();
+        });
+        lessonList.appendChild(div);
+      });
 
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        doc.addImage(img, 'PNG', 0, 0, 297, 210);
-        doc.setFontSize(24);
-        doc.text(studentName, 148, 120, { align: 'center' });
-        doc.setFontSize(18);
-        doc.text(`has successfully completed`, 148, 135, { align: 'center' });
-        doc.setFontSize(20);
-        doc.text(courseName, 148, 150, { align: 'center' });
-        doc.setFontSize(14);
-        doc.text(`Issued by: Tanishq Agrawal`, 148, 165, { align: 'center' });
-        doc.setFontSize(12);
-        doc.text(`Date: ${date}`, 148, 180, { align: 'center' });
-        doc.save(`${courseName}_Certificate.pdf`);
+      setActiveLesson(lastLesson);
+      updateProgress();
 
-        // Store for certificates page
-        const certs = JSON.parse(localStorage.getItem('userCertificates') || '[]');
-        certs.push({ course: courseName, student: studentName, date });
-        localStorage.setItem('userCertificates', JSON.stringify(certs));
-      };
-      img.src = imgUrl;
-    });
-
-    updateProgress();
+      certBtn.addEventListener('click', () => {
+        const record = window.EduLearnCertificates.downloadPDF(courseKey);
+        if (window.EduLearnGamification) window.EduLearnGamification.recordActivity(100);
+        window.showToast(`Certificate downloaded! ID: ${record.id}`, 'success');
+      });
+    })();
   </script>
 </body>
 </html>
