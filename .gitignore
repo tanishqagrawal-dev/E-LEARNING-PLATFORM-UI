@@ -1,6 +1,22 @@
+# Dependencies
 node_modules/
 backend/node_modules/
+
+# Environment & Secrets (never commit real keys!)
 .env
+.env.*
 backend/.env
+backend/.env.*
+!.env.example
+!backend/.env.example
+
+# Keys, Certificates & Private Config
+*.key
+*.pem
+*.p12
+secrets/
+
+# OS & Editor Artifacts
 .DS_Store
 Thumbs.db
+.vscode/

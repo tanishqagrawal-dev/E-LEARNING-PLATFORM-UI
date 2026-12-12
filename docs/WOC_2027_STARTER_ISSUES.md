@@ -1,33 +1,30 @@
-# ❄️ Elite Coders Winter of Code 2027 — Starter Issues Playbook
+# ❄️ EduLearn — Open-Source Starter Issues (`woc-2027`)
 
 > **Maintainer:** Tanishq Agrawal (`@tanishqagrawal-dev`)  
 > **Program Label:** `woc-2027`
 
-Use these curated Frontend + Backend issues to populate the **GitHub Issues** tab for contributors.
+Use these curated Frontend, Admin, Security, and Backend issues to populate the **GitHub Issues** tab for contributors.
 
 ---
 
 ## 🟢 Easy (`good first issue`)
 
-### 1. Add Keyboard Shortcut (`Escape`) & Outside-Click Close for Mobile Nav
+### 1. Add CSV Export for Users & Issued Certificates in `admin.html`
 - **Labels:** `woc-2027`, `good first issue`, `enhancement`, `easy`
 - **Description:**
-  Clicking `.hamburger` toggles `.nav-links.active`, but pressing `Escape` or clicking outside the header does not close the mobile menu.
-- **Acceptance Criteria:**
-  - Close `#nav-menu` on `Escape` key press and outside click.
-  - Add `aria-expanded` toggle on `#hamburger`.
+  Add an "Export CSV" button in the User Management and Certificate Audit sections of `admin.html` so admins can download tabular reports.
 
-### 2. Add Custom Confirmation Modal for "Reset Account" in `settings.html`
+### 2. Add Keyboard Shortcut (`Escape`) & Outside-Click Close for Mobile Nav
 - **Labels:** `woc-2027`, `good first issue`, `enhancement`, `easy`
 - **Description:**
-  `settings.html` still uses native `confirm()` when resetting account data. Replace it with a styled, Dark-Mode-compatible modal and trigger `showToast()` on completion.
+  Close `#nav-menu` on `Escape` key press and outside click, and toggle `aria-expanded` on `#hamburger`.
 
-### 3. Render `index.html` Popular Courses Dynamically from `js/courses-data.js`
-- **Labels:** `woc-2027`, `good first issue`, `refactor`, `easy`
+### 3. Add Custom Confirmation Modal for "Reset Account" in `settings.html`
+- **Labels:** `woc-2027`, `good first issue`, `enhancement`, `easy`
 - **Description:**
-  `courses.html` and `dashboard.html` already read from `js/courses-data.js` via `EduLearnAPI`, while `index.html` still has hardcoded `.course-card` HTML. Refactor `index.html` to render from `EduLearnAPI.courses.getAll()`.
+  Replace the native browser `confirm()` dialog in `settings.html` with a styled, Dark-Mode-compatible confirmation modal + `showToast()`.
 
-### 4. Add Bookmark Toggle for Individual Lessons in `course-detail.html`
+### 4. Add Lesson Bookmarking in `course-detail.html`
 - **Labels:** `woc-2027`, `good first issue`, `enhancement`, `easy`
 - **Description:**
   Allow learners to bookmark specific lessons in the playlist and persist bookmarks in `localStorage`.
@@ -36,36 +33,36 @@ Use these curated Frontend + Backend issues to populate the **GitHub Issues** ta
 
 ## 🟡 Medium
 
-### 5. Add End-of-Course Quiz Before Unlocking the Certificate
+### 5. Add Interactive Analytics Charts in `admin.html` (Chart.js)
 - **Labels:** `woc-2027`, `enhancement`, `medium`
 - **Description:**
-  Currently completing all lessons immediately unlocks the PDF certificate. Add a 3–5 question quiz per course in `js/courses-data.js` and require >= 60% to unlock certificate download.
+  Visualize course enrollments by category and certificate completion rates in `admin.html` using Chart.js, respecting Light & Dark Mode tokens.
 
-### 6. Add Certificate Verification Page (`verify.html`) with Unique Certificate ID
+### 6. Integrate Cloudflare Turnstile Widget on `login.html` + Backend Verification
+- **Labels:** `woc-2027`, `security`, `enhancement`, `medium`
+- **Description:**
+  Add an optional Cloudflare Turnstile widget to `login.html` and verify the token in `POST /api/auth/login` and `/api/auth/register` when `TURNSTILE_SECRET_KEY` is set in `backend/.env`.
+
+### 7. Add End-of-Course Quiz Before Unlocking Certificate
 - **Labels:** `woc-2027`, `enhancement`, `medium`
 - **Description:**
-  Generate a unique ID (e.g., `EDU-2027-XXXX`) on each issued certificate and add a verification lookup UI.
+  Add a 3–5 question quiz per course in `js/courses-data.js` and require >= 60% score to unlock certificate download.
 
-### 7. Backend: Implement MongoDB / PostgreSQL User & Course Models
-- **Labels:** `woc-2027`, `backend`, `enhancement`, `medium`
-- **Description:**
-  In `backend/`, replace the stub routes in `backend/server.js` with persistent database models for `User`, `Course`, and `Progress`.
-
-### 8. Backend: Implement Real `bcryptjs` Password Hashing & JWT Auth Middleware
+### 8. Backend: Implement `bcryptjs` Password Hashing & Real JWT Login/Register
 - **Labels:** `woc-2027`, `backend`, `security`, `medium`
 - **Description:**
-  Secure `/api/auth/register`, `/api/auth/login`, `/api/profile`, and `/api/progress/:courseId` in `backend/server.js` with real JWT verification.
+  Replace the stub auth routes in `backend/server.js` with real `bcryptjs` hashing, `jsonwebtoken` signing, and `backend/middleware/auth.js` verification.
 
 ---
 
 ## 🔴 Hard
 
-### 9. Full-Stack Integration: Connect Frontend `EduLearnAPI` (`USE_BACKEND: true`) to Express Backend
-- **Labels:** `woc-2027`, `fullstack`, `enhancement`, `hard`
+### 9. Backend + DB: Connect MongoDB (Mongoose) or PostgreSQL (Prisma) Models
+- **Labels:** `woc-2027`, `backend`, `hard`
 - **Description:**
-  Test and wire every method in `js/api-service.js` against the live Express endpoints, including token expiry handling and error toasts.
+  Create persistent models for `User`, `Course`, `Progress`, and `Certificate` using `DATABASE_URL` in `backend/`, and wire `/api/courses`, `/api/admin/*`, and `/api/certificates/verify/:certId`.
 
-### 10. Accessibility (a11y) & Lighthouse Performance Audit (>= 95 Score)
-- **Labels:** `woc-2027`, `accessibility`, `hard`
+### 10. Build Instructor Panel (`instructor.html`) & Automated API Tests (`backend/`)
+- **Labels:** `woc-2027`, `fullstack`, `testing`, `hard`
 - **Description:**
-  Convert clickable `<div>` elements (`.hamburger`, `.lesson`) to semantic `<button>` elements, add `:focus-visible` styles, and optimize image loading (`loading="lazy"`).
+  Create a dedicated `instructor.html` for instructors to manage lessons/quizzes, and add Jest + Supertest unit tests for `backend/routes/`.

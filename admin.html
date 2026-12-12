@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - EduLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin-wrap { max-width: 1150px; margin: 2rem auto; padding: 0 1.2rem; width: 100%; }
+    .admin-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      overflow-x: auto;
+    }
+    .admin-card h3 { margin-bottom: 1rem; color: var(--primary); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--text-muted); font-weight: 600; }
+    .admin-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .admin-form-grid input, .admin-form-grid select {
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .role-select {
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">EduLearn Admin</div>
+    <nav class="nav-links" id="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="admin.html" class="active">Admin</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+    <div class="hamburger" id="hamburger">☰</div>
+  </header>
+
+  <main class="admin-wrap fade-in">
+    <h2>Admin Control Center</h2>
+    <p style="color: var(--text-muted); margin-bottom: 1rem;">Manage courses, user roles, and verified certificates.</p>
+
+    <!-- KPI Cards -->
+    <div class="stats-grid" style="max-width: 100%; margin: 1rem 0 2rem;">
+      <div class="stat-card">
+        <h3 id="admin-total-courses">0</h3>
+        <p>Total Courses</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="admin-total-enrolled">0</h3>
+        <p>Active Enrollments</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="admin-total-certs">0</h3>
+        <p>Certificates Issued</p>
+      </div>
+      <div class="stat-card">
+        <h3>Admin</h3>
+        <p>Access Level</p>
+      </div>
+    </div>
+
+    <!-- Add Course -->
+    <div class="admin-card">
+      <h3>+ Add New Course</h3>
+      <form id="add-course-form">
+        <div class="admin-form-grid">
+          <input type="text" id="new-course-title" placeholder="Course Title (e.g. Docker & DevOps)" required>
+          <select id="new-course-category">
+            <option value="Web">Web</option>
+            <option value="Programming">Programming</option>
+            <option value="AI & Data">AI & Data</option>
+            <option value="Cloud & Security">Cloud & Security</option>
+            <option value="Design">Design</option>
+            <option value="Mobile">Mobile</option>
+          </select>
+          <select id="new-course-level">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+          <input type="text" id="new-course-duration" placeholder="Duration (e.g. 2h 30m)">
+        </div>
+        <input type="text" id="new-course-summary" placeholder="Short course summary..." required style="width:100%; padding:0.65rem 0.8rem; border:1px solid var(--border); border-radius:8px; margin-bottom:0.85rem;">
+        <button type="submit" class="btn" style="border:none; cursor:pointer;">Publish Course</button>
+      </form>
+    </div>
+
+    <!-- Course Management -->
+    <div class="admin-card">
+      <h3>Course Catalog</h3>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Title</th><th>Category</th><th>Level</th><th>Lessons</th><th>Action</th></tr>
+        </thead>
+        <tbody id="admin-courses-body"></tbody>
+      </table>
+    </div>
+
+    <!-- User Management -->
+    <div class="admin-card">
+      <h3>User & Role Management</h3>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Role</th></tr>
+        </thead>
+        <tbody id="admin-users-body"></tbody>
+      </table>
+    </div>
+
+    <!-- Certificate Audit -->
+    <div class="admin-card">
+      <h3>Issued Certificates Audit</h3>
+      <table>
+        <thead>
+          <tr><th>Certificate ID</th><th>Student</th><th>Course</th><th>Date</th><th>Action</th></tr>
+        </thead>
+        <tbody id="admin-certs-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 EduLearn | Developed by 
+      <a href="https://www.linkedin.com/in/tanishq-agrawal-91a505335" target="_blank">Tanishq Agrawal</a>
+    </p>
+  </footer>
+
+  <script src="js/courses-data.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

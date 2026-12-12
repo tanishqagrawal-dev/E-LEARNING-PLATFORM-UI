@@ -1,0 +1,38 @@
+name: EduLearn CI & Secret Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check for accidental secrets or .env files
+        run: |
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$'; then
+            echo "ERROR: A real .env file is tracked in git!"
+            exit 1
+          fi
+          if grep -rnE "(AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|sk-[0-9A-Za-z]{20,}|mongodb\+srv://[^<\s]+:[^@\s]+@)" --exclude-dir=node_modules --exclude-dir=.git .; then
+            echo "ERROR: Potential hardcoded API key or database credential detected!"
+            exit 1
+          fi
+
+      - name: Check Frontend & Backend JS syntax
+        run: |
+          for file in js/*.js backend/*.js backend/**/*.js; do
+            if [ -f "$file" ]; then
+              node --check "$file"
+            fi
+          done

@@ -158,3 +158,11 @@ window.EDULEARN_COURSES = {
     ]
   }
 };
+
+// Merge Admin-published custom courses from localStorage
+try {
+  const custom = JSON.parse(localStorage.getItem('edulearnCustomCourses') || '{}');
+  Object.assign(window.EDULEARN_COURSES, custom);
+} catch (_) {
+  // Ignore malformed localStorage data
+}

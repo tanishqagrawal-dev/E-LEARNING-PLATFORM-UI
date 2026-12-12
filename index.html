@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EduLearn - Learn Smarter</title>
+  <title>EduLearn - Smart Learning Management System</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -26,93 +26,113 @@
   <!-- Hero Section -->
   <section class="hero fade-in">
     <div class="badges">
-      <span class="badge hot">🔥 Trending</span>
-      <span class="badge cert">🎓 Earn Certificates</span>
-      <span class="badge track">🚀 Track Progress</span>
+      <span class="badge hot">⚡ XP &amp; Streaks</span>
+      <span class="badge cert">🎓 Verified Certificates</span>
+      <span class="badge track">✨ AI Study Tutor</span>
     </div>
     <h1>Learn Smarter, Build Skills Faster</h1>
-    <p>Interactive video lessons, progress tracking, and certificates for every course.</p>
-    <a href="courses.html" class="btn primary">Explore Courses</a>
+    <p>Structured career paths, interactive video lessons, smart notes, and verified certificates.</p>
+    <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+      <a href="courses.html" class="btn primary">Explore Courses</a>
+      <a href="#smart-path" class="btn">Find Your Path</a>
+    </div>
+  </section>
+
+  <!-- Smart Career Path Recommender -->
+  <section id="smart-path" class="featured fade-in" style="max-width: 1100px; margin: 0 auto; width: 100%;">
+    <h2>Smart Career Path Recommender</h2>
+    <p style="color: var(--text-muted);">Select your target role to get an instant, ordered learning roadmap.</p>
+
+    <div class="filter-bar" id="career-goal-bar">
+      <button class="filter-btn active" data-goal="fullstack">Full-Stack Web</button>
+      <button class="filter-btn" data-goal="ai">AI &amp; Data Science</button>
+      <button class="filter-btn" data-goal="cloud">Cloud &amp; Security</button>
+      <button class="filter-btn" data-goal="mobile">Mobile &amp; Design</button>
+    </div>
+
+    <div id="recommended-path-box" class="stat-card" style="margin-top: 1.2rem; text-align: left;"></div>
   </section>
 
   <!-- Featured Courses -->
   <section class="featured fade-in">
     <h2>Popular Courses</h2>
-    <div class="course-grid">
-      <!-- Course Cards -->
-      <div class="course-card hover-up">
-        <img src="https://jessup.edu/wp-content/uploads/2024/01/Is-Web-Development-Oversaturated.jpg" 
-       alt="Web Development">
-        <h3>Web Development</h3>
-        <p>HTML, CSS, JavaScript and projects.</p>
-        <a href="course-detail.html?course=webdev" class="btn small">Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://pythonlife.in/images/pythonlogo.png" alt="Python">
-        <h3>Python Programming</h3>
-        <p>From basics to automation.</p>
-        <a href="course-detail.html?course=python" class="btn small">Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://pg-p.ctme.caltech.edu/wp-content/uploads/sites/4/2024/09/Is-Data-Science-Hard.jpg" alt="Data Science">
-        <h3>Data Science</h3>
-        <p>Analytics, ML & visualization.</p>
-        <a href="course-detail.html?course=datasci" class="btn small">Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://img.freepik.com/free-vector/gradient-ui-ux-elements-background_23-2149056159.jpg" alt="UI/UX">
-        <h3>UI/UX Design</h3>
-        <p>Create stunning user experiences.</p>
-        <a href="course-detail.html?course=uiux" class="btn small">Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://indiaappdeveloper.com/wp-content/uploads/2023/12/reactjs.png" alt="React">
-        <h3>React.js Development</h3>
-        <p>Build fast, dynamic web apps.</p>
-        <a href="course-detail.html?course=react" class="btn small">Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://www.repsol.com/content/dam/repsol-corporate/es/energia-e-innovacion/robot-machine-learning.jpg.transform/rp-rendition-sm/image.jpg" alt="Machine Learning">
-        <h3>Machine Learning</h3>
-        <p>AI & ML with real projects.</p>
-        <a href="course-detail.html?course=ml" class="btn small">Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://www.simplilearn.com/ice9/free_resources_article_thumb/java_backenddeveloperskills.jpg" alt="Java Backend">
-        <h3>Java Backend</h3>
-        <p>APIs, Spring Boot, Databases.</p>
-        <a href="course-detail.html?course=java" class="btn small">Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://www.bitlyft.com/hubfs/Cybersecurity-solutions.jpeg" alt="Cybersecurity">
-        <h3>Cybersecurity</h3>
-        <p>Ethical hacking & security tools.</p>
-        <a href="course-detail.html?course=cyber" class="btn small">Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://miro.medium.com/v2/resize:fit:750/1*aUT1pcBqSFsq-cNvKK3UHg.jpeg" alt="Android Development">
-        <h3>Android Development</h3>
-        <p>Kotlin, Java & mobile apps.</p>
-        <a href="course-detail.html?course=android" class="btn small">Details</a>
-      </div>
-      <div class="course-card hover-up">
-        <img src="https://bernardmarr.com/img/The%205%20Biggest%20Cloud%20Computing%20Trends%20In%202021.jpg" alt="Cloud">
-        <h3>Cloud Computing</h3>
-        <p>AWS, Azure, and GCP essentials.</p>
-        <a href="course-detail.html?course=cloud" class="btn small">Details</a>
-      </div>
-    </div>
+    <div class="course-grid" id="home-courses-grid"></div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <p>@ 2025 EduLearn | Developed by 
+    <p>&copy; 2026 EduLearn | Developed by 
       <a href="https://www.linkedin.com/in/tanishq-agrawal-91a505335" target="_blank">
         Tanishq Agrawal
       </a>
     </p>
   </footer>
 
+  <script src="js/courses-data.js"></script>
+  <script src="js/api-service.js"></script>
   <script src="js/script.js"></script>
+  <script>
+    (async () => {
+      const catalog = window.EDULEARN_COURSES || {};
+      const grid = document.getElementById('home-courses-grid');
+      const courses = await window.EduLearnAPI.courses.getAll();
+
+      courses.forEach((course) => {
+        const card = document.createElement('div');
+        card.className = 'course-card hover-up';
+        card.innerHTML = `
+          <img src="${course.image}" alt="${course.title}" loading="lazy">
+          <div class="course-meta">
+            <span class="pill">${course.level}</span>
+            <span class="duration-tag">${course.lessons.length} lessons · ${course.duration}</span>
+          </div>
+          <h3>${course.title}</h3>
+          <p>${course.summary}</p>
+          <a href="course-detail.html?course=${course.id}" class="btn small">Details</a>
+        `;
+        grid.appendChild(card);
+      });
+
+      const paths = {
+        fullstack: { title: 'Full-Stack Web Developer', steps: ['webdev', 'react', 'java'] },
+        ai: { title: 'AI & Data Scientist', steps: ['python', 'datasci', 'ml'] },
+        cloud: { title: 'Cloud & Security Engineer', steps: ['cloud', 'cyber', 'python'] },
+        mobile: { title: 'Mobile & Product Designer', steps: ['uiux', 'android', 'react'] }
+      };
+
+      const pathBox = document.getElementById('recommended-path-box');
+      function renderPath(goalKey) {
+        const path = paths[goalKey] || paths.fullstack;
+        const stepItems = path.steps
+          .map((id, idx) => {
+            const c = catalog[id];
+            if (!c) return '';
+            const done = JSON.parse(localStorage.getItem(`${id}-completed`) || '[]').length;
+            const pct = c.lessons.length ? Math.floor((done / c.lessons.length) * 100) : 0;
+            return `<li style="margin: 0.5rem 0;">
+              <strong>Step ${idx + 1}:</strong>
+              <a href="course-detail.html?course=${c.id}" style="color: var(--primary); font-weight:600; text-decoration:none;">${c.title}</a>
+              <span style="color: var(--text-muted);">(${c.duration} · ${pct}% done)</span>
+            </li>`;
+          })
+          .join('');
+
+        pathBox.innerHTML = `
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.4rem;">🎯 Recommended Path: ${path.title}</h3>
+          <ul style="list-style: none; padding: 0; margin: 0.6rem 0 1rem;">${stepItems}</ul>
+          <a href="course-detail.html?course=${path.steps[0]}" class="btn small">Start Step 1</a>
+        `;
+      }
+
+      renderPath('fullstack');
+      document.getElementById('career-goal-bar').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        document.querySelectorAll('#career-goal-bar .filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPath(btn.dataset.goal);
+      });
+    })();
+  </script>
 </body>
 </html>
