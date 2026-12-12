@@ -3,6 +3,29 @@ if (localStorage.getItem('theme') === 'dark') {
   document.body.classList.add('dark-mode');
 }
 
+// Inject Favicon & Brand Logo across all pages
+if (!document.querySelector('link[rel="icon"]')) {
+  const favicon = document.createElement('link');
+  favicon.rel = 'icon';
+  favicon.type = 'image/svg+xml';
+  favicon.href = 'assets/logo.svg';
+  document.head.appendChild(favicon);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const logoEl = document.querySelector('.header .logo');
+  if (logoEl && !logoEl.querySelector('.logo-icon')) {
+    const isAdmin = logoEl.textContent.toLowerCase().includes('admin');
+    logoEl.innerHTML = `
+      <img src="assets/logo.svg" alt="EduLearn Logo" class="logo-icon">
+      <span>Edu<span class="logo-accent">Learn</span>${isAdmin ? ' <small style="font-size:0.75rem;opacity:0.85;">Admin</small>' : ''}</span>
+    `;
+    logoEl.addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+  }
+});
+
 // Global Toast Notification Helper
 window.showToast = function (message, type = 'info') {
   let container = document.getElementById('toast-container');

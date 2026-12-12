@@ -27,7 +27,7 @@ window.EDULEARN_COURSES = {
     duration: '4h 10m',
     instructor: 'Tanishq Agrawal',
     summary: 'Master Python from basics to automation and real projects.',
-    image: 'https://pythonlife.in/images/pythonlogo.png',
+    image: 'assets/courses/python.svg',
     lessons: [
       { title: 'Introduction to Python', video: 'https://www.youtube.com/embed/kqtD5dpn9C8', duration: '5:20' },
       { title: 'Data Types & Variables', video: 'https://www.youtube.com/embed/_uQrJ0TkZlc', duration: '8:12' },
@@ -44,7 +44,7 @@ window.EDULEARN_COURSES = {
     duration: '3h 45m',
     instructor: 'Tanishq Agrawal',
     summary: 'Analytics, data cleaning, Pandas, and ML visualization.',
-    image: 'https://pg-p.ctme.caltech.edu/wp-content/uploads/sites/4/2024/09/Is-Data-Science-Hard.jpg',
+    image: 'assets/courses/datasci.svg',
     lessons: [
       { title: 'Intro to Data Science', video: 'https://www.youtube.com/embed/ua-CiDNNj30', duration: '5:45' },
       { title: 'Data Cleaning Essentials', video: 'https://www.youtube.com/embed/5jYcB2pZg_I', duration: '6:20' },

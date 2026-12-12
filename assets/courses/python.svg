@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none">
+  <defs>
+    <linearGradient id="pyBg" x1="0" y1="0" x2="400" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="220" fill="url(#pyBg)"/>
+  <circle cx="330" cy="45" r="70" fill="#2563eb" fill-opacity="0.22"/>
+  <circle cx="65" cy="185" r="55" fill="#facc15" fill-opacity="0.14"/>
+  <!-- Python Emblem -->
+  <rect x="155" y="42" width="90" height="90" rx="22" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <path d="M198 62C184 62 185 68 185 68V76H202V79H177C177 79 169 78 169 91C169 104 176 103 176 103H182V96C182 96 181 88 190 88H205C205 88 212 88 212 81V69C212 69 213 62 198 62ZM191 66C192.7 66 194 67.3 194 69C194 70.7 192.7 72 191 72C189.3 72 188 70.7 188 69C188 67.3 189.3 66 191 66Z" fill="#38bdf8"/>
+  <path d="M202 112C216 112 215 106 215 106V98H198V95H223C223 95 231 96 231 83C231 70 224 71 224 71H218V78C218 78 219 86 210 86H195C195 86 188 86 188 93V105C188 105 187 112 202 112ZM209 108C207.3 108 206 106.7 206 105C206 103.3 207.3 102 209 102C210.7 102 212 103.3 212 105C212 106.7 210.7 108 209 108Z" fill="#facc15"/>
+  <text x="200" y="168" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700">Python Programming</text>
+  <text x="200" y="192" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13">Automation · Logic · Projects</text>
+</svg>

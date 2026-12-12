@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none">
+  <defs>
+    <linearGradient id="dsBg" x1="0" y1="0" x2="400" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="220" fill="url(#dsBg)"/>
+  <circle cx="340" cy="180" r="65" fill="#10b981" fill-opacity="0.18"/>
+  <circle cx="70" cy="40" r="55" fill="#38bdf8" fill-opacity="0.15"/>
+  <!-- Chart Bars -->
+  <rect x="135" y="40" width="130" height="92" rx="16" fill="#0f172a" fill-opacity="0.7" stroke="#34d399" stroke-width="2"/>
+  <rect x="155" y="92" width="16" height="26" rx="4" fill="#38bdf8"/>
+  <rect x="180" y="76" width="16" height="42" rx="4" fill="#34d399"/>
+  <rect x="205" y="64" width="16" height="54" rx="4" fill="#facc15"/>
+  <rect x="230" y="54" width="16" height="64" rx="4" fill="#a78bfa"/>
+  <path d="M163 86L188 70L213 58L238 48" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="200" y="168" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700">Data Science</text>
+  <text x="200" y="192" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, sans-serif" font-size="13">Analytics · Pandas · Machine Learning</text>
+</svg>

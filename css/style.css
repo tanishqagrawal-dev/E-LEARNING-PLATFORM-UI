@@ -44,9 +44,27 @@ body {
 }
 
 .logo {
-  font-size: 1.8rem;
-  font-weight: bold;
-  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(250, 204, 21, 0.3);
+}
+
+.logo-accent {
+  color: #facc15;
 }
 
 .search-bar {
@@ -187,11 +205,18 @@ body {
 }
 
 .course-card {
-  background: #fff;
+  background: var(--surface);
   padding: 1rem;
   border-radius: 12px;
   box-shadow: 0 4px 15px rgba(0,0,0,0.1);
   transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.course-card .btn {
+  margin-top: auto;
+  align-self: center;
 }
 
 .course-card:hover {
